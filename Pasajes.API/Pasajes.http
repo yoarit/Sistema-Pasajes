@@ -1,0 +1,14 @@
+@base = http://127.0.0.1:5080
+GET {{base}}/buses
+###
+POST {{base}}/buses
+Content-Type: application/json
+
+{"id":0,"placa":"ABC-123","capacidad":40}
+###
+GET {{base}}/rutas
+###
+POST {{base}}/rutas
+Content-Type: application/json
+
+{"id":0,"origen":"Arequipa","destino":"Cusco","precio":65.50}
