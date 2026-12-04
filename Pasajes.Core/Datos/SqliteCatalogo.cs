@@ -5,7 +5,7 @@ public class SqliteCatalogo : ICatalogo
     private readonly string cadena;
     public SqliteCatalogo(string archivo)
     {
-        cadena = new SqliteConnectionStringBuilder { DataSource = archivo }.ToString();
+        cadena = new SqliteConnectionStringBuilder { DataSource = archivo, ForeignKeys = true }.ToString();
         using var cn = Abrir();
         using var cmd = cn.CreateCommand();
         cmd.CommandText = """

@@ -1,24 +1,23 @@
-# SistemaPasajes — avance 1
-Sistema de escritorio para administración de pasajes. Primer avance: catálogo de buses y rutas, con registro, edición, eliminación y consulta. C# WinForms, .NET 8, Minimal API y SQLite.
+# SistemaPasajes - avance 2
+Sistema de escritorio C# WinForms, .NET 8, Minimal API y SQLite. Catálogo de buses y rutas, viajes, pasajeros, venta, cancelación e historial. Acceso local con dos roles.
 
-## Ejecutar en Windows
-Instalar Visual Studio 2022 con Desarrollo de escritorio de .NET y ASP.NET y desarrollo web; SDK .NET 8. Abrir SistemaPasajes.sln y restaurar NuGet. Desde la carpeta de la solución abrir dos terminales:
+## Ejecutar
+Visual Studio 2022 con desarrollo de escritorio .NET y ASP.NET, SDK .NET 8. Abrir SistemaPasajes.sln. En PowerShell desde la carpeta de la solución:
 
 ```powershell
+$env:PASAJES_ADMIN_CLAVE = Read-Host "Clave de administrador para la demostracion"
+$env:PASAJES_VENDEDOR_CLAVE = Read-Host "Clave de vendedor para la demostracion"
 dotnet run --project Pasajes.API
 ```
-
+En otra terminal:
 ```powershell
 dotnet run --project Pasajes.Desktop
 ```
+Ingresar con usuario admin o vendedor y su clave configurada. No compartir claves en GitHub. API local 127.0.0.1:5080. La base anterior se conserva en %LOCALAPPDATA%/SistemaPasajes/pasajes.db; las tablas nuevas se crean automáticamente. Hacer copia de respaldo antes de actualizar.
 
-La API escucha exclusivamente en 127.0.0.1:5080. SQLite crea automáticamente pasajes.db en %LOCALAPPDATA%/SistemaPasajes. No se requiere SQL Server. En la interfaz pulsar Actualizar, registrar y hacer doble clic para editar o eliminar. Para pruebas:
+Registrar bus y ruta, programar viaje futuro, registrar pasajero de prueba y vender asiento. Cancelar desde el historial si corresponde. Administrador gestiona catálogo y viajes; vendedor registra pasajeros y ventas. No hay administración de cuentas ni pagos externos. API de demostración local, no desplegar públicamente.
 
 ```powershell
 dotnet test Pasajes.Tests
 ```
-
-Las seis pruebas iniciales usan bases SQLite temporales; son pruebas de integración del catálogo. No son evidencia de TDD ni de Moq. No se han ejecutado en el entorno de generación (sin SDK .NET). No exponer la API a internet: todavía no tiene autenticación.
-
-## Siguientes avances
-Viajes, pasajeros, venta de pasajes y control de asientos; autenticación, pruebas unitarias con Moq, ciclo TDD real, JMeter, ZAP, usabilidad, cobertura y GitHub Actions. Los datos del sistema web anterior no se migran en este avance.
+Se incluyen las pruebas anteriores y cinco nuevas de integración SQLite. No se ejecutaron ni se compiló el proyecto en el entorno de generación. No constituyen evidencia de TDD. Revisar Documentacion/avance-02.md.

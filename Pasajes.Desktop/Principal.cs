@@ -1,16 +1,18 @@
 using System.Net.Http.Json;
 using Pasajes.Core;
 namespace Pasajes.Desktop;
-public class Principal : Form
+public partial class Principal : Form
 {
     private readonly HttpClient api = new() { BaseAddress = new Uri("http://127.0.0.1:5080/"), Timeout = TimeSpan.FromSeconds(5) };
     private readonly Label estado = new() { Dock=DockStyle.Bottom, Height=32, Text="Inicie la API antes de consultar.", Padding=new Padding(12,6,0,0) };
-    public Principal()
+    public Principal(Cuenta cuenta)
     {
+        api.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", cuenta.Token);
         Text="Sistema de Pasajes - Administración"; Width=920; Height=620; StartPosition=FormStartPosition.CenterScreen; MinimumSize=new Size(750,450);
         var titulo=new Label { Text="SISTEMA DE PASAJES  |  Administración", Dock=DockStyle.Top, Height=62, BackColor=Color.FromArgb(30,58,84), ForeColor=Color.White, Font=new Font("Segoe UI",16,FontStyle.Bold), Padding=new Padding(18,17,0,0) };
         var tabs=new TabControl { Dock=DockStyle.Fill, Font=new Font("Segoe UI",10) };
-        tabs.TabPages.Add(CrearModulo(false)); tabs.TabPages.Add(CrearModulo(true));
+        if(cuenta.Rol == "Administrador") { tabs.TabPages.Add(CrearModulo(false)); tabs.TabPages.Add(CrearModulo(true)); }
+        tabs.TabPages.Add(CrearViajes(cuenta.Rol == "Administrador")); tabs.TabPages.Add(CrearPasajeros()); tabs.TabPages.Add(CrearVentas());
         Controls.Add(tabs); Controls.Add(estado); Controls.Add(titulo);
     }
     private TabPage CrearModulo(bool ruta)

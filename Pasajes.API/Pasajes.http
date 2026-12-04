@@ -1,14 +1,12 @@
 @base = http://127.0.0.1:5080
-GET {{base}}/buses
-###
-POST {{base}}/buses
-Content-Type: application/json
+@token = REEMPLAZAR_CON_TOKEN_DE_LOGIN
 
-{"id":0,"placa":"ABC-123","capacidad":40}
-###
-GET {{base}}/rutas
-###
-POST {{base}}/rutas
-Content-Type: application/json
+GET {{base}}/
 
-{"id":0,"origen":"Arequipa","destino":"Cusco","precio":65.50}
+###
+GET {{base}}/viajes
+Authorization: Bearer {{token}}
+
+###
+GET {{base}}/ventas
+Authorization: Bearer {{token}}
