@@ -1,0 +1,2 @@
+# Ejercicio TDD pendiente de evidenciar
+Regla: disponibilidad excluye asientos ocupados y valida capacidad. Reserva.cs y ReservaTests.cs son la solución actual. Para evidenciar TDD real, elegir una mejora nueva (por ejemplo validación de un asiento ocupado fuera del rango), escribir primero una prueba que falle por esa regla, ejecutar y guardar salida Red; implementar la regla mínima, ejecutar y guardar Green; refactorizar sin cambiar el resultado y guardar la nueva ejecución. No presentar una reconstrucción posterior como historia real.

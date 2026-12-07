@@ -38,6 +38,11 @@ app.MapGet("/pasajeros", (SqliteVentas s) => s.Pasajeros());
 app.MapPost("/pasajeros", (Pasajero p,SqliteVentas s) => Guardar(()=>s.RegistrarPasajero(p)));
 app.MapGet("/ventas", (SqliteVentas s) => s.Ventas());
 app.MapGet("/viajes/{id:int}/asientos", (int id,SqliteVentas s) => s.Ocupados(id));
+app.MapGet("/viajes/{id:int}/disponibles", (int id, SqliteVentas s) => {
+    var viaje = s.Viajes().Find(v => v.Id == id);
+    if (viaje is null) return (IResult)Results.NotFound();
+    return Results.Ok(Reserva.Disponibles(viaje.Capacidad, s.Ocupados(id)));
+});
 app.MapPost("/ventas", (Venta v,SqliteVentas s) => Guardar(()=>s.Vender(v)));
 app.MapPost("/ventas/{id:int}/cancelar", (int id,SqliteVentas s) => Guardar(()=>s.Cancelar(id)));
 app.Run();

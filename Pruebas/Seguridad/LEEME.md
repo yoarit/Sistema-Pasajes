@@ -1,0 +1,2 @@
+# Evaluación local con OWASP ZAP
+Solo sobre la API propia en 127.0.0.1:5080, con base de datos de prueba. Usar ZAP como proxy para observar solicitudes locales de demostración y revisar alertas pasivas. Verificar manualmente GET /viajes sin token (401), modificación de catálogo con rol vendedor (403) y consulta autorizada (200). Relacionar resultados con control de acceso y autenticación de OWASP Top 10. Exportar reporte y registrar severidad, evidencia y corrección. No hay hallazgos de escaneo verificados.
