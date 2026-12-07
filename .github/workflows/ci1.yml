@@ -27,3 +27,6 @@ jobs:
 
       - name: Ejecutar pruebas
         run: dotnet test Pasajes.Tests --no-build
+
+      - name: Generar reporte de cobertura
+        run: reportgenerator -reports:"TestResults/**/coverage.cobertura.xml" -targetdir:"coveragereport" -reporttypes:"Html;TextSummary"
