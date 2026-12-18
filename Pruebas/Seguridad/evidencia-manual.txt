@@ -1,0 +1,9 @@
+﻿[21:47:21] GET /viajes SIN token => HTTP 401
+[21:47:21] POST /buses SIN token => HTTP 401
+[21:47:21] Login admin con clave incorrecta => HTTP 401
+[21:47:21] Login vendedor con clave valida => HTTP 200
+[21:47:21] GET /buses con rol Vendedor => HTTP 200
+[21:47:21] POST /buses con rol Vendedor (debe ser 403) => HTTP 403
+[21:47:21] POST /buses con rol Administrador => HTTP 400
+[21:47:21] GET /buses con rol Vendedor con token inventado (debe ser 401) => HTTP 401
+[21:49] POST /buses con rol Administrador (placa nueva QRS-456) => HTTP 204

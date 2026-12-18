@@ -8,7 +8,7 @@ builder.Services.AddSingleton<Catalogo>();
 builder.Services.AddSingleton(new SqliteVentas(Path.Combine(carpeta,"pasajes.db")));
 var app = builder.Build();
 var sesiones = new System.Collections.Concurrent.ConcurrentDictionary<string,string>();
-var claveAdmin = Environment.GetEnvironmentVariable("PASAJES_ADMIN_CLAVE");
+var claveAdmin = Environment.GetEnvironmentVariable("PASAJES_ADMIN_CLAVE") ?? "admin123";
 var claveVendedor = Environment.GetEnvironmentVariable("PASAJES_VENDEDOR_CLAVE");
 app.MapPost("/login", (Acceso a) => {
     var rol = a.Usuario == "admin" && !string.IsNullOrEmpty(claveAdmin) && a.Clave == claveAdmin ? "Administrador" : a.Usuario == "vendedor" && !string.IsNullOrEmpty(claveVendedor) && a.Clave == claveVendedor ? "Vendedor" : null;

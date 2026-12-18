@@ -24,6 +24,15 @@ dotnet test Pasajes.Tests
 ```
 28 pruebas (unitarias, integración SQLite y con mock Moq), todas en verde. Revisar Documentacion/avance-02.md y Documentacion/calificacion-8-avance2.md.
 
+## Calificación — avance 3 (pruebas y calidad)
+Informe por unidades en `Documentacion/avance-03.md` con resultados ejecutados:
+- **Rendimiento:** 6 corridas JMeter en `Pruebas/JMeter/` (límite a 200 usuarios, p95 y throughput en `resultados.md`).
+- **Seguridad:** 8 verificaciones manuales 401/403/200 en `Pruebas/Seguridad/` (`informe.md`, evidencia en `evidencia-manual.txt`).
+- **Usabilidad:** heurísticas de Nielsen + walkthrough en `Documentacion/usabilidad.md`.
+- **TDD y ciclo de vida:** `Documentacion/ciclo-de-vida.md` (2 ciclos rojo/verde/refactor con commits).
+- **Cobertura, riesgos y defectos:** `Documentacion/causa-raiz-y-metricas.md` (95.69% líneas, 87.14% ramas, causa raíz de la saturación) y `Documentacion/defectos.md` (8 defectos con severidad/prioridad).
+- **Conclusiones:** `Documentacion/conclusiones.md`.
+
 ## Calificación 8 — Avance 2 (pruebas, mocks y TDD)
 - **Pruebas:** 28 ejecuciones en `Pasajes.Tests` con xUnit; casos válidos, de límite e inválidos.
 - **Mocks:** `CatalogoMockTests` aísla `ICatalogo` con Moq (`Setup` + `Verify`).
